@@ -1,0 +1,194 @@
+{
+  "actor": "benthepythondev/airbnb-listing-details-scraper",
+  "actor_id": "Ep0Zx7cMLlwR1FN97",
+  "name": "airbnb-listing-details-scraper",
+  "title": "Airbnb Listing Details & Calendar Scraper - No Login",
+  "description": "Turn Airbnb room URLs into listing details and a 12-month availability calendar, no login. Beds, baths, guests, host and superhost, six sub-ratings, amenities, house rules, photos, minimum nights, booked share per month, next free date. From $1.80 per 1,000 listings.",
+  "seo_title": "Airbnb Listing Details & Availability Calendar Scraper",
+  "seo_description": "Scrape Airbnb listings by room URL without login: details, host, ratings, amenities, minimum nights and 12-month availability. Export JSON, CSV or Excel.",
+  "categories": [
+    "REAL_ESTATE",
+    "TRAVEL",
+    "LEAD_GENERATION"
+  ],
+  "is_public": true,
+  "is_deprecated": false,
+  "is_listed": true,
+  "store_url": "https://apify.com/benthepythondev/airbnb-listing-details-scraper",
+  "markdown_url": "https://apify.com/benthepythondev/airbnb-listing-details-scraper.md",
+  "mcp_url": "https://mcp.apify.com/?tools=benthepythondev/airbnb-listing-details-scraper",
+  "standby_url": null,
+  "pricing_model": "PAY_PER_EVENT",
+  "pricing_effective_since": "2026-11-21T16:45:38.000Z",
+  "pricing_events": [
+    {
+      "event": "apify-actor-start",
+      "price_usd": 5e-05,
+      "tier_prices_usd": {
+        "FREE": 5e-05,
+        "BRONZE": 5e-05,
+        "SILVER": 5e-05,
+        "GOLD": 5e-05
+      },
+      "title": "Actor Start"
+    },
+    {
+      "event": "listing",
+      "price_usd": 0.0035,
+      "tier_prices_usd": {
+        "FREE": 0.0035,
+        "BRONZE": 0.003,
+        "SILVER": 0.0025,
+        "GOLD": 0.0018
+      },
+      "title": "Listing"
+    }
+  ],
+  "pricing_records": [
+    {
+      "created_at": "2026-07-15T11:01:11.615Z",
+      "started_at": "2026-07-15T11:01:11.615Z",
+      "ended_at": null,
+      "pricing_model": "PAY_PER_EVENT",
+      "events": [
+        "apify-actor-start",
+        "apify-default-dataset-item"
+      ]
+    },
+    {
+      "created_at": "2026-07-18T09:44:02.758Z",
+      "started_at": "2026-08-02T09:42:00.000Z",
+      "ended_at": null,
+      "pricing_model": "PAY_PER_EVENT",
+      "events": [
+        "apify-actor-start",
+        "apify-default-dataset-item"
+      ]
+    },
+    {
+      "created_at": "2026-11-07T15:45:38.578Z",
+      "started_at": "2026-11-21T16:45:38.000Z",
+      "ended_at": null,
+      "pricing_model": "PAY_PER_EVENT",
+      "events": [
+        "apify-actor-start",
+        "listing"
+      ]
+    }
+  ],
+  "scheduled_pricing": [],
+  "default_run_options": {
+    "build": "latest",
+    "memory_mbytes": 256,
+    "timeout_secs": 3600
+  },
+  "latest_build": {
+    "build_id": "E7h2WDeoFq5GjO7vE",
+    "build_number": "1.0.11",
+    "finished_at": "2026-12-20T04:24:20.105Z",
+    "min_memory_mbytes": 256,
+    "max_memory_mbytes": 1024,
+    "max_run_duration_secs": null
+  },
+  "input_keys": [
+    "calendarMonths",
+    "currency",
+    "includeBusinessDetails",
+    "includeCalendar",
+    "locale",
+    "proxyConfiguration",
+    "startUrls"
+  ],
+  "input_start_urls": {
+    "type": "array",
+    "default": [
+      {
+        "url": "https://www.airbnb.com/rooms/22715002"
+      }
+    ],
+    "prefill": [
+      {
+        "url": "https://www.airbnb.com/rooms/22715002"
+      }
+    ],
+    "editor": "requestListSources"
+  },
+  "input_calendar_months": {
+    "type": "integer",
+    "default": 12,
+    "minimum": 1,
+    "maximum": 12
+  },
+  "input_schema": {
+    "calendarMonths": {
+      "type": "integer",
+      "default": 12,
+      "minimum": 1,
+      "maximum": 12,
+      "field_title": "Calendar months"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD",
+      "editor": "textfield",
+      "field_title": "Currency"
+    },
+    "includeBusinessDetails": {
+      "type": "boolean",
+      "default": false,
+      "field_title": "Include business host details (EU proxy)"
+    },
+    "includeCalendar": {
+      "type": "boolean",
+      "default": true,
+      "field_title": "Include availability calendar"
+    },
+    "locale": {
+      "type": "string",
+      "default": "en",
+      "editor": "textfield",
+      "field_title": "Language"
+    },
+    "proxyConfiguration": {
+      "type": "object",
+      "default": {
+        "useApifyProxy": false
+      },
+      "editor": "proxy",
+      "field_title": "Proxy"
+    },
+    "startUrls": {
+      "type": "array",
+      "default": [
+        {
+          "url": "https://www.airbnb.com/rooms/22715002"
+        }
+      ],
+      "prefill": [
+        {
+          "url": "https://www.airbnb.com/rooms/22715002"
+        }
+      ],
+      "editor": "requestListSources",
+      "field_title": "Airbnb room URLs"
+    }
+  },
+  "actor_permission_level": "LIMITED_PERMISSIONS",
+  "run_permissions": [
+    "datasets.write"
+  ],
+  "stats": {
+    "total_runs": 196,
+    "total_users": 2,
+    "users_30_days": 1,
+    "last_run_started_at": "2026-12-30T04:14:47.612Z",
+    "public_runs_30_days": {
+      "ABORTED": 0,
+      "FAILED": 0,
+      "SUCCEEDED": 29,
+      "TIMED-OUT": 0,
+      "TOTAL": 29
+    }
+  },
+  "generated_from": "https://api.apify.com/v2/acts/benthepythondev~airbnb-listing-details-scraper"
+}

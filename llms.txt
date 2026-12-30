@@ -1,0 +1,41 @@
+# Airbnb Listing Details & Calendar Scraper Agent Skill
+
+> Agent Skill (SKILL.md + standard-library Python CLI) for scraping public Airbnb room pages as 40 flat JSON fields through the Airbnb Listing Details & Calendar Scraper Apify Actor, including listing details, host and Superhost status, ratings, amenities, house rules, photos, minimum nights and a 12-month availability calendar.
+
+Built and maintained by Ben (https://apify.com/benthepythondev). Live offer: https://apify.com/benthepythondev/airbnb-listing-details-scraper
+
+## Facts
+
+- Actor: `benthepythondev/airbnb-listing-details-scraper` (id `Ep0Zx7cMLlwR1FN97`), live build `1.0.11` (`E7h2WDeoFq5GjO7vE`), checked 2026-12-30.
+- Input: 7 optional keys (`startUrls`, `includeCalendar`, `calendarMonths`, `includeBusinessDetails`, `currency`, `locale`, `proxyConfiguration`). Room URLs on any Airbnb country domain, `/rooms/plus/<id>`, or bare room ids. Search page links are rejected.
+- Output: 40 top-level fields per saved room with calendar on, 37 with `includeCalendar: false`; nested `host` (11 keys) and `calendar` (10 keys with 12 month entries). `OUTPUT` key-value record holds `listings`, `notRead`, `stoppedBy` and optional `businessDetailsRoute`.
+- Pricing (checked live 2026-12-30, `PAY_PER_EVENT` since `2026-11-21T16:45:38.000Z`): Free `$0.0035` per saved listing, Bronze `$0.003`, Silver `$0.0025`, Gold and above `$0.0018`; Actor Start `$0.00005` per started GB, minimum one event. Store line: `from $1.80 / 1,000 listings`.
+- No Airbnb login, cookie or Airbnb API key. Runs need an Apify API token in `APIFY_TOKEN`; dry runs need no token.
+- Live run evidence: `H0UnqmFyfIfy1XUV8` (2 rows, 40 keys), `UaTTKO605dh4H5jJj` (1 row, 37 keys, calendar off), `BvO2OUmY4BeIU5lgV` (business details, `hostType: "individual"`, EU route read 1), `pDapyJnjmaywE79Kd` (missing room 410, 0 rows), `dcYDxeRNytoCesEOl` (search URL in `startUrls`, run FAILED).
+
+## Install
+
+```bash
+npx skills add benthepythondev00/airbnb-listing-details-scraper-skill --skill airbnb-listing-details-scraper -y
+```
+
+## Skill and files
+
+- [SKILL.md](https://raw.githubusercontent.com/benthepythondev00/airbnb-listing-details-scraper-skill/main/skills/airbnb-listing-details-scraper/SKILL.md): agent instructions, pricing, traps and workflow.
+- [scripts/query_airbnb_listings.py](https://raw.githubusercontent.com/benthepythondev00/airbnb-listing-details-scraper-skill/main/skills/airbnb-listing-details-scraper/scripts/query_airbnb_listings.py): standard-library CLI with `--dry-run`, `maxTotalChargeUsd` caps and local filters.
+- [references/actor-inputs.md](https://raw.githubusercontent.com/benthepythondev00/airbnb-listing-details-scraper-skill/main/skills/airbnb-listing-details-scraper/references/actor-inputs.md): inputs, room id rules, runtime behavior, pricing and live runs.
+- [references/output-fields.md](https://raw.githubusercontent.com/benthepythondev00/airbnb-listing-details-scraper-skill/main/skills/airbnb-listing-details-scraper/references/output-fields.md): all 40 fields, nested shapes and OUTPUT record.
+- [references/airbnb-notes.md](https://raw.githubusercontent.com/benthepythondev00/airbnb-listing-details-scraper-skill/main/skills/airbnb-listing-details-scraper/references/airbnb-notes.md): page data flow, robots.txt and terms notes, pricing history, related Actors.
+- [examples/](https://github.com/benthepythondev00/airbnb-listing-details-scraper-skill/tree/main/skills/airbnb-listing-details-scraper/examples): runnable inputs and live outputs.
+- [schema.jsonld](https://raw.githubusercontent.com/benthepythondev00/airbnb-listing-details-scraper-skill/main/schema.jsonld): Schema.org `SoftwareSourceCode` metadata.
+- [data/actor.json](https://raw.githubusercontent.com/benthepythondev00/airbnb-listing-details-scraper-skill/main/data/actor.json): checked Actor snapshot.
+- [README.md](https://raw.githubusercontent.com/benthepythondev00/airbnb-listing-details-scraper-skill/main/README.md): setup, examples and live run evidence.
+
+## Links
+
+- Live Actor: https://apify.com/benthepythondev/airbnb-listing-details-scraper
+- Markdown twin: https://apify.com/benthepythondev/airbnb-listing-details-scraper.md
+- MCP endpoint: https://mcp.apify.com/?tools=benthepythondev/airbnb-listing-details-scraper
+- Apify Console API tokens: https://console.apify.com/account/integrations
+- Related Actors: https://apify.com/benthepythondev/airbnb-reviews-scraper, https://apify.com/benthepythondev/airbnb-search-scraper, https://apify.com/benthepythondev/zumper-rental-scraper, https://apify.com/benthepythondev/hotpads-rental-scraper
+- Source repository: https://github.com/benthepythondev00/airbnb-listing-details-scraper-skill

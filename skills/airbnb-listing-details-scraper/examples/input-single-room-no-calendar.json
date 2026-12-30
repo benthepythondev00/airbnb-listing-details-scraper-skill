@@ -1,0 +1,15 @@
+{
+  "startUrls": [
+    {
+      "url": "https://www.airbnb.com/rooms/1792731572773594589"
+    }
+  ],
+  "includeCalendar": false,
+  "calendarMonths": 6,
+  "includeBusinessDetails": false,
+  "currency": "EUR",
+  "locale": "en",
+  "proxyConfiguration": {
+    "useApifyProxy": false
+  }
+}

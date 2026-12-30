@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Airbnb Listing Details & Calendar Scraper Agent Skill",
+  "description": "Agent Skill (SKILL.md + standard-library Python CLI) for scraping public Airbnb room pages as 40 flat JSON fields through the Airbnb Listing Details & Calendar Scraper Apify Actor, with listing details, host and Superhost status, ratings, amenities, house rules, photos, minimum nights and a 12-month availability calendar.",
+  "codeRepository": "https://github.com/benthepythondev00/airbnb-listing-details-scraper-skill",
+  "programmingLanguage": "Python",
+  "license": "https://opensource.org/licenses/MIT",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+    "@type": "Person",
+    "name": "Ben",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "isBasedOn": {
+    "@type": "SoftwareApplication",
+    "name": "Airbnb Listing Details & Calendar Scraper - No Login",
+    "url": "https://apify.com/benthepythondev/airbnb-listing-details-scraper",
+    "applicationCategory": "Real Estate",
+    "operatingSystem": "Cloud",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.0035",
+      "priceCurrency": "USD",
+      "description": "Free plan price per saved listing; Bronze $0.003, Silver $0.0025, Gold and above $0.0018"
+    }
+  },
+  "keywords": [
+    "airbnb scraper",
+    "airbnb listing details",
+    "airbnb calendar",
+    "airbnb availability",
+    "airbnb minimum nights",
+    "airbnb host data",
+    "short-term rental data",
+    "agent-skills",
+    "skill-md",
+    "skills-sh",
+    "apify",
+    "cli",
+    "json"
+  ]
+}
